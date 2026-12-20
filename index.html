@@ -1,0 +1,954 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090508">
+<meta name="description" content="DevSites: criação de sites modernos, portfólios, lojas virtuais e aplicativos Android APK com preços acessíveis.">
+<title>DevSites | Soluções Digitais</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #090508;
+    --card: rgba(255,255,255,.045);
+    --wine: #720d31;
+    --red: #ff1458;
+    --pink: #ff477c;
+    --white: #fff;
+    --muted: #aaa0a8;
+    --border: rgba(255,40,100,.22);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 10% 15%, #680c302b, transparent 40%),
+      radial-gradient(ellipse at 90% 55%, #e6004020, transparent 40%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+.container {
+    width: min(1120px, 92%);
+    margin: auto;
+}
+
+/* HEADER */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(9,5,8,.88);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--red);
+}
+
+.logo small {
+    display: block;
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 500;
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    font-size: 13px;
+    color: #ddd;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--pink);
+}
+
+.nav-cta {
+    background: linear-gradient(110deg, #a50d42, #ff1458);
+    padding: 12px 19px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: 0 0 22px #ff14582d;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: 0;
+    color: white;
+    font-size: 27px;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    right: -100px;
+    top: 20px;
+    border-radius: 50%;
+    background: #ff145810;
+    filter: blur(70px);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+    padding: 90px 0;
+}
+
+.eyebrow {
+    color: var(--pink);
+    font-size: 12px;
+    letter-spacing: 4px;
+    font-weight: 800;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 6vw, 72px);
+    line-height: 1.08;
+    letter-spacing: -3px;
+    font-weight: 900;
+}
+
+.gradient {
+    background: linear-gradient(100deg, #ff174f, #ff80a4);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: #bcb3ba;
+    max-width: 510px;
+    line-height: 1.8;
+    font-size: 15px;
+    margin: 25px 0 30px;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 24px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 13px;
+    transition: .3s;
+    border: 1px solid var(--border);
+}
+
+.btn-primary {
+    background: linear-gradient(110deg, #bd1046, #ff1458);
+    box-shadow: 0 5px 30px #ff14583d;
+}
+
+.btn-secondary {
+    background: rgba(255,255,255,.04);
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px #ff145840;
+}
+
+.hero-tags {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.hero-tags span::before {
+    content: "✓";
+    color: var(--pink);
+    margin-right: 7px;
+}
+
+/* SECTIONS */
+
+section {
+    padding: 85px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title span {
+    color: var(--pink);
+    font-size: 11px;
+    letter-spacing: 4px;
+    font-weight: 800;
+}
+
+.section-title h2 {
+    font-size: clamp(28px, 4vw, 40px);
+    margin-top: 12px;
+    letter-spacing: -1.5px;
+}
+
+.section-title p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+/* PRODUCTS */
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.product {
+    background: linear-gradient(145deg, #ffffff0b, #ffffff03);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: .35s;
+    position: relative;
+}
+
+.product:hover {
+    transform: translateY(-7px);
+    border-color: #ff477c80;
+    box-shadow: 0 15px 40px #0008, 0 0 20px #ff145812;
+}
+
+.product-preview {
+    height: 175px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 65px;
+    background:
+      radial-gradient(circle at 50% 50%, #a20e4140, transparent 70%),
+      linear-gradient(135deg, #24101b, #100b11);
+    border-bottom: 1px solid var(--border);
+}
+
+.product-body {
+    padding: 23px;
+}
+
+.product-body h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.product-body p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+    min-height: 42px;
+}
+
+.price {
+    margin: 23px 0;
+}
+
+.price small {
+    color: var(--muted);
+    display: block;
+    font-size: 11px;
+    margin-bottom: 5px;
+}
+
+.price strong {
+    color: var(--pink);
+    font-size: 29px;
+    font-weight: 900;
+}
+
+.product .btn {
+    width: 100%;
+    padding: 13px;
+    font-size: 12px;
+}
+
+.product-tag {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: #ff1458;
+    padding: 6px 10px;
+    font-size: 9px;
+    font-weight: 800;
+    border-radius: 20px;
+    text-transform: uppercase;
+}
+
+/* APK */
+
+.apk-section {
+    background: linear-gradient(120deg, #260a18, #10080e);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.apk-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.apk-icon {
+    font-size: 100px;
+    text-align: center;
+    filter: drop-shadow(0 0 30px #ff145866);
+}
+
+.apk-content h2 {
+    font-size: 36px;
+    line-height: 1.2;
+}
+
+.apk-content p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin: 20px 0;
+    font-size: 14px;
+}
+
+.apk-price {
+    font-size: 35px;
+    color: var(--pink);
+    font-weight: 900;
+}
+
+/* BENEFITS */
+
+.benefits {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.benefit {
+    padding: 27px 15px;
+    text-align: center;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    background: var(--card);
+}
+
+.benefit .icon {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.benefit h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.benefit p {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+/* CUSTOM */
+
+.custom-box {
+    text-align: center;
+    padding: 55px 25px;
+    background: linear-gradient(135deg, #310d20, #10080e);
+    border: 1px solid var(--border);
+    border-radius: 25px;
+}
+
+.custom-box h2 {
+    font-size: clamp(26px, 4vw, 38px);
+}
+
+.custom-box p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 15px auto 25px;
+    max-width: 550px;
+    line-height: 1.8;
+}
+
+.custom-box strong {
+    display: block;
+    color: var(--pink);
+    font-size: 35px;
+    margin-bottom: 22px;
+}
+
+/* HOW TO BUY */
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.step {
+    border: 1px solid var(--border);
+    background: var(--card);
+    border-radius: 18px;
+    padding: 25px;
+}
+
+.step-number {
+    width: 38px;
+    height: 38px;
+    background: #ff145825;
+    color: var(--pink);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 900;
+    margin-bottom: 20px;
+}
+
+.step h3 {
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.step p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 45px 0 25px;
+    border-top: 1px solid var(--border);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+footer p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+    margin-top: 10px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.copyright {
+    text-align: center;
+    border-top: 1px solid #ffffff10;
+    margin-top: 35px;
+    padding-top: 20px;
+    font-size: 10px;
+    color: #716871;
+}
+
+/* MOBILE */
+
+@media(max-width: 800px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        width: 100%;
+        background: #10080e;
+        padding: 25px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 22px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-cta {
+        text-align: center;
+    }
+
+    .hero {
+        min-height: auto;
+    }
+
+    .hero-content {
+        padding: 80px 0;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .apk-content {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        text-align: center;
+    }
+
+    .benefits {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .steps {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 480px) {
+    section {
+        padding: 65px 0;
+    }
+
+    .products {
+        grid-template-columns: 1fr;
+    }
+
+    .product-preview {
+        height: 150px;
+    }
+
+    .hero-tags {
+        gap: 13px;
+    }
+
+    .buttons {
+        flex-direction: column;
+    }
+
+    .buttons .btn {
+        width: 100%;
+    }
+
+    .benefit {
+        padding: 22px 10px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container navbar">
+        <a href="#" class="logo">
+            &lt;/&gt; Dev<span>Sites</span>
+            <small>SOLUÇÕES DIGITAIS</small>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#inicio">Início</a>
+            <a href="#servicos">Serviços</a>
+            <a href="#vantagens">Vantagens</a>
+            <a href="#como-comprar">Como comprar</a>
+            <a href="#contato" class="nav-cta">Solicitar orçamento ↗</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+    <div class="container">
+        <div class="hero-content">
+            <div class="eyebrow">CRIE · PERSONALIZE · EVOLUA</div>
+
+            <h1>
+                Seu próximo projeto começa
+                <span class="gradient">aqui.</span>
+            </h1>
+
+            <p>
+                Criamos sites modernos, portfólios, lojas virtuais
+                e aplicativos Android. Soluções digitais com
+                qualidade, personalidade e preços acessíveis.
+            </p>
+
+            <div class="buttons">
+                <a href="#servicos" class="btn btn-primary">
+                    Conhecer serviços →
+                </a>
+                <a href="#como-comprar" class="btn btn-secondary">
+                    Como funciona
+                </a>
+            </div>
+
+            <div class="hero-tags">
+                <span>Design responsivo</span>
+                <span>Projetos personalizados</span>
+                <span>HTML e APK</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="servicos">
+    <div class="container">
+        <div class="section-title">
+            <span>O QUE OFERECEMOS</span>
+            <h2>Nossos <span class="gradient">serviços</span></h2>
+            <p>Escolha a solução ideal para seu projeto.</p>
+        </div>
+
+        <div class="products">
+
+            <article class="product">
+                <div class="product-tag">Mais acessível</div>
+                <div class="product-preview">🌐</div>
+                <div class="product-body">
+                    <h3>Site simples</h3>
+                    <p>Uma página moderna, responsiva e personalizada para apresentar seu negócio.</p>
+                    <div class="price">
+                        <small>A partir de</small>
+                        <strong>R$ 39,90</strong>
+                    </div>
+                    <a href="#como-comprar" class="btn btn-primary">Tenho interesse</a>
+                </div>
+            </article>
+
+            <article class="product">
+                <div class="product-preview">🏢</div>
+                <div class="product-body">
+                    <h3>Site empresarial</h3>
+                    <p>Apresente sua empresa, serviços, diferenciais e formas de contato.</p>
+                    <div class="price">
+                        <small>A partir de</small>
+                        <strong>R$ 79,90</strong>
+                    </div>
+                    <a href="#como-comprar" class="btn btn-primary">Tenho interesse</a>
+                </div>
+            </article>
+
+            <article class="product">
+                <div class="product-preview">🍽️</div>
+                <div class="product-body">
+                    <h3>Site para restaurante</h3>
+                    <p>Cardápio digital, apresentação dos pratos e informações do estabelecimento.</p>
+                    <div class="price">
+                        <small>A partir de</small>
+                        <strong>R$ 49,90</strong>
+                    </div>
+                    <a href="#como-comprar" class="btn btn-primary">Tenho interesse</a>
+                </div>
+            </article>
+
+            <article class="product">
+                <div class="product-preview">👨‍💻</div>
+                <div class="product-body">
+                    <h3>Portfólio pessoal</h3>
+                    <p>Mostre seus projetos, habilidades e experiências com estilo.</p>
+                    <div class="price">
+                        <small>A partir de</small>
+                        <strong>R$ 59,90</strong>
+                    </div>
+                    <a href="#como-comprar" class="btn btn-primary">Tenho interesse</a>
+                </div>
+            </article>
+
+            <article class="product">
+                <div class="product-tag">Projeto especial</div>
+                <div class="product-preview">🛍️</div>
+                <div class="product-body">
+                    <h3>Loja virtual</h3>
+                    <p>Catálogo de produtos, categorias e carrinho de compras demonstrativo.</p>
+                    <div class="price">
+                        <small>A partir de</small>
+                        <strong>R$ 99,90</strong>
+                    </div>
+                    <a href="#como-comprar" class="btn btn-primary">Tenho interesse</a>
+                </div>
+            </article>
+
+            <article class="product">
+                <div class="product-preview">⭐</div>
+                <div class="product-body">
+                    <h3>Modelos prontos</h3>
+                    <p>Escolha um modelo existente e personalize cores, textos e imagens.</p>
+                    <div class="price">
+                        <small>A partir de</small>
+                        <strong>R$ 19,90</strong>
+                    </div>
+                    <a href="#como-comprar" class="btn btn-primary">Ver modelos</a>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<section class="apk-section">
+    <div class="container apk-content">
+        <div class="apk-icon">📱</div>
+
+        <div>
+            <div class="eyebrow">SEU SITE TAMBÉM PODE VIRAR APP</div>
+            <h2>Transforme seu HTML em um <span class="gradient">APK Android.</span></h2>
+            <p>
+                Já possui um projeto HTML? Podemos preparar uma versão
+                em aplicativo Android, preservando o visual e os recursos
+                compatíveis do seu projeto.
+            </p>
+
+            <div class="apk-price">R$ 29,90</div>
+            <p>A partir de. Projetos mais complexos podem exigir orçamento.</p>
+
+            <a href="#como-comprar" class="btn btn-primary">
+                Quero meu APK →
+            </a>
+        </div>
+    </div>
+</section>
+
+<section id="vantagens">
+    <div class="container">
+        <div class="section-title">
+            <span>POR QUE NOS ESCOLHER?</span>
+            <h2>Qualidade em cada <span class="gradient">detalhe.</span></h2>
+            <p>Nosso objetivo é entregar projetos úteis e bem construídos.</p>
+        </div>
+
+        <div class="benefits">
+            <div class="benefit">
+                <div class="icon">⚡</div>
+                <h3>Agilidade</h3>
+                <p>Processo organizado e prazos combinados.</p>
+            </div>
+
+            <div class="benefit">
+                <div class="icon">📱</div>
+                <h3>Responsividade</h3>
+                <p>Experiência adaptada para celulares e computadores.</p>
+            </div>
+
+            <div class="benefit">
+                <div class="icon">🎨</div>
+                <h3>Personalização</h3>
+                <p>Visual de acordo com sua ideia e identidade.</p>
+            </div>
+
+            <div class="benefit">
+                <div class="icon">💎</div>
+                <h3>Preço acessível</h3>
+                <p>Soluções para diferentes necessidades e orçamentos.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <div class="custom-box">
+            <div class="eyebrow">SUA IDEIA, NOSSO PROJETO</div>
+            <h2>Quer algo <span class="gradient">exclusivo?</span></h2>
+            <p>
+                Desenvolvemos sites e aplicativos personalizados
+                conforme suas necessidades. Você escolhe a ideia,
+                as funcionalidades e o estilo.
+            </p>
+            <strong>A partir de R$ 99,90</strong>
+            <a href="#como-comprar" class="btn btn-primary">
+                Solicitar orçamento →
+            </a>
+        </div>
+    </div>
+</section>
+
+<section id="como-comprar">
+    <div class="container">
+        <div class="section-title">
+            <span>É SIMPLES COMEÇAR</span>
+            <h2>Como <span class="gradient">comprar?</span></h2>
+            <p>Seu projeto começa com uma conversa.</p>
+        </div>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">01</div>
+                <h3>Escolha seu serviço</h3>
+                <p>Veja os modelos disponíveis ou explique sua ideia para um projeto personalizado.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">02</div>
+                <h3>Converse conosco pela OLX</h3>
+                <p>Volte ao nosso anúncio na OLX e envie uma mensagem informando qual serviço deseja.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">03</div>
+                <h3>Receba seu projeto</h3>
+                <p>Combinamos os detalhes, prazo e entrega do projeto conforme o orçamento aprovado.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="contato">
+    <div class="container">
+        <div class="custom-box">
+            <h2>Vamos tirar sua ideia do papel?</h2>
+            <p>
+                Escolha seu serviço e entre em contato pelo chat
+                do anúncio da DevSites na OLX.
+            </p>
+            <a href="#inicio" class="btn btn-primary">
+                Voltar ao início ↑
+            </a>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div>
+                <a href="#" class="logo">&lt;/&gt; Dev<span>Sites</span></a>
+                <p>Soluções digitais para suas ideias.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="#inicio">Início</a>
+                <a href="#servicos">Serviços</a>
+                <a href="#vantagens">Vantagens</a>
+                <a href="#como-comprar">Como comprar</a>
+            </div>
+        </div>
+
+        <div class="copyright">
+            © <span id="year"></span> DevSites. Todos os direitos reservados.
+        </div>
+    </div>
+</footer>
+
+<script>
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", () => {
+    const opened = navLinks.classList.toggle("active");
+    menuToggle.setAttribute("aria-expanded", opened);
+    menuToggle.textContent = opened ? "✕" : "☰";
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+    });
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
